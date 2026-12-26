@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Solitaire</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Solitaire"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f4a2e"><meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="fond"></div>
+<header><div><small>Score</small><b id="score">0</b></div><div><small>Temps</small><b id="temps">0:00</b></div><div><small>Coups</small><b id="coups">0</b></div></header>
+<main id="table"></main>
+<div id="message" role="status"></div>
+<button id="finir" hidden>Terminer la partie ✨</button>
+<nav>
+<button id="b-reg"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Réglages</button>
+<button id="b-quo"><svg viewBox="0 0 24 24"><path class="or" d="M4 18 2.500 7.500 8 11.500 12 5l4 6.500 5.500-4L20 18z"/></svg>Quotidien</button>
+<button id="b-jou" class="fort"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Jouer</button>
+<button id="b-ind"><svg viewBox="0 0 24 24"><path d="M9 17.500c0-3-3.500-4-3.500-8a6.500 6.500 0 0 1 13 0c0 4-3.500 5-3.500 8zM10 21h4"/></svg>Indice</button>
+<button id="b-ann"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4.500 10H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Annuler</button>
+</nav>
+<canvas id="fete" hidden></canvas>
+<div id="voile" hidden><section id="feuille" role="dialog" aria-modal="true"></section></div>
+<script src="engine.js"></script><script src="deals.js"></script><script src="figures.js"></script><script src="app.js"></script>
+</body></html>

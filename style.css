@@ -1,0 +1,54 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--c1:#2f9460;--c2:#0f4f31;--c3:#0a3823;--dos1:#2b4a9b;--dos2:#1b2f6b}
+html,body{height:100%;margin:0;overflow:hidden;position:fixed;inset:0;width:100%;overscroll-behavior:none}
+body{display:flex;flex-direction:column;font-family:-apple-system,system-ui,"Helvetica Neue",sans-serif;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background:#0f4f31}
+#fond{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 38%,#2f9460,#0f4f31 68%,#0a3823)}
+body:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background:repeating-linear-gradient(45deg,#fff1 0 1px,#0000 1px 3px),repeating-linear-gradient(-45deg,#0002 0 1px,#0000 1px 3px)}
+header{position:relative;display:flex;justify-content:space-around;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:#0003}
+header div{min-width:92px;text-align:center}header small{font-size:14px;opacity:.85;margin-right:7px}header b{font-size:19px;font-variant-numeric:tabular-nums}
+.sans-chrono header div:nth-child(2){display:none}
+main{position:relative;flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto}
+.place{position:absolute;border-radius:var(--ray);border:2px solid #ffffff59;background:#0002;display:grid;place-items:center;font:600 calc(var(--l)*.5)/1 Georgia,serif;color:#ffffff73}
+.place svg{width:52%;fill:none;stroke:#ffffff8c;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.place.vide{border-color:#ffffff2e;background:none}
+.carte{position:absolute;left:0;top:0;width:var(--l);height:var(--h);transition:transform .24s cubic-bezier(.25,.8,.35,1);will-change:transform}
+.carte.prise{transition:none}.carte.prise .int{filter:drop-shadow(0 10px 10px #0006);scale:1.06}
+.int{position:absolute;inset:0;transition:scale .12s}
+.dos .rec,.carte:not(.dos) .ver{visibility:hidden}
+.tourne .int{animation:tourne .26s ease-out}@keyframes tourne{from{transform:scaleX(.05)}}
+.rec,.ver{position:absolute;inset:0;border-radius:var(--ray);overflow:hidden;box-shadow:0 1px 2px #0007,0 0 0 .5px #0005}
+.rec{background:linear-gradient(#fff,#fbf8f1)}
+.rec svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ver{background:#fff;padding:calc(var(--l)*.055)}
+.ver i{display:block;height:100%;border-radius:calc(var(--ray)*.65);background:radial-gradient(circle at 50% 50%,#fff5 0 12%,#0000 13%) 0 0/calc(var(--l)*.2) calc(var(--l)*.2),repeating-linear-gradient(45deg,#ffffff24 0 2px,#0000 2px 7px),repeating-linear-gradient(-45deg,#ffffff24 0 2px,#0000 2px 7px),linear-gradient(var(--dos1),var(--dos2))}
+#reste{position:absolute;pointer-events:none;z-index:900;text-align:center;font-weight:700;font-size:15px}#reste span{background:#000a;border-radius:9px;padding:1px 8px}
+.lueur .rec,.lueur .ver,.place.lueur{animation:lueur .8s ease-in-out 3 alternate}
+@keyframes lueur{to{box-shadow:0 0 0 3px #ffd34d,0 0 16px 5px #ffd34dcc}}
+.non .int{animation:non .3s}@keyframes non{25%{translate:-5px}75%{translate:5px}}
+nav{position:relative;display:flex;gap:2px;margin:0 8px calc(max(env(safe-area-inset-bottom),8px) + 2px);padding:6px 3px;border-radius:20px;background:#0005;max-width:620px;width:calc(100% - 16px);align-self:center}
+button{font:inherit;color:inherit;border:0;background:none;touch-action:manipulation;cursor:pointer}
+nav button{flex:1;min-width:0;min-height:62px;padding:4px 0;font-size:14.5px;font-weight:600;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button:active{background:#fff2}nav svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2.100;stroke-linecap:round;stroke-linejoin:round}
+nav .or{fill:#ffcf4a;stroke:#ffcf4a}#b-ind svg{stroke:#ffe08a}.fort{background:#ffffff26}.fort svg{stroke-width:3}
+nav button:disabled{opacity:.38}
+#message{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 104px);translate:-50% 0;width:max-content;max-width:88%;padding:12px 18px;border-radius:16px;background:#000c;font-size:17px;line-height:1.350;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:2000}
+#message.vu{opacity:1}
+.sous .rec,.sous .ver{box-shadow:none}
+#finir{white-space:nowrap;position:absolute;z-index:1500;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 108px);padding:16px 26px;border-radius:30px;background:#ffd34d;color:#3a2a00;font-size:19px;font-weight:700;box-shadow:0 6px 20px #0006}
+[hidden]{display:none!important}
+#fete{position:absolute;inset:0;width:100%;height:100%;z-index:2500;pointer-events:none}
+#voile{position:absolute;inset:0;z-index:3000;background:#0008;display:flex;align-items:flex-end;justify-content:center;touch-action:auto}
+#feuille{width:100%;max-width:560px;max-height:90%;overflow:auto;background:#fffdf8;color:#22302a;border-radius:26px 26px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 22px);animation:monte .25s ease-out;touch-action:pan-y}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+#feuille h2{margin:0 0 14px;font:700 27px/1.200 Georgia,serif;text-align:center}
+#feuille p{font-size:18px;line-height:1.450;margin:0 0 16px;text-align:center}
+#feuille>button,.g{display:block;width:100%;min-height:58px;margin-top:10px;border-radius:17px;background:#ebe6da;font-size:19px;font-weight:600}
+#feuille>button.p{background:#1d7a4c;color:#fff}
+.choix{margin:0 0 18px}.choix h3{font-size:17px;margin:0 0 8px}.choix div{display:flex;gap:8px}
+.choix button{flex:1;min-height:52px;border-radius:14px;background:#ebe6da;font-size:17px;font-weight:600}.choix button.oui{background:#1d7a4c;color:#fff}
+.note{font-size:15px!important;color:#55645c;text-align:left!important;margin:-10px 0 18px!important}
+.stats{display:flex;justify-content:space-around;margin:0 0 16px;text-align:center}.stats b{display:block;font:700 27px Georgia,serif}.stats span{font-size:15px;color:#55645c}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 14px;text-align:center}.cal span{font-size:14px;color:#55645c}.cal b{height:42px;display:grid;place-items:center;border-radius:12px;font-size:17px;font-weight:500}.cal .auj{outline:2.500px solid #1d7a4c;font-weight:700}.cal .g1{background:#ffe08a}.cal .fut{opacity:.35}
+@media (prefers-reduced-motion:reduce){.carte,.int{transition-duration:.01s}}
+@media (max-width:350px){nav button{font-size:12px}}
+#feuille>button.p:last-child{position:sticky;bottom:0;box-shadow:0 0 0 12px #fffdf8}
